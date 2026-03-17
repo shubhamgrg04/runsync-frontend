@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { Inter, Gabarito } from "next/font/google";
 import LayoutWrapper from "./components/LayoutWrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"] });
 const gabarito = Gabarito({
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GA_ID || ""} />
       <body className="bg-white text-gray-900">
         <LayoutWrapper>{children}</LayoutWrapper>
+        <Analytics />
       </body>
     </html>
   );
